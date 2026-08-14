@@ -101,6 +101,7 @@ HEADER_SUFFIXES = [
     ".ipp",
     ".hh",
     ".hxx",
+    ".cuh",
 ]
 
 
