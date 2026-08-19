@@ -15,7 +15,7 @@ HEADER_2_SYMBOLS = {
         "TIME_UTC",
         #
         "clock_t",
-        "size_t",
+        # "size_t",
         "time_t",
         #
         "timespec",
@@ -71,7 +71,7 @@ HEADER_2_SYMBOLS = {
     ],
     "ctime": [
         # https://en.cppreference.com/w/cpp/header/ctime.html
-        "std::size_t",
+        # "std::size_t",
         "std::clock_t",
         "std::time_t",
         #

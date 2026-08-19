@@ -18,6 +18,6 @@ HEADER_2_SYMBOLS = {
         "strncasecmp",
         "strncasecmp_l",
         "locale_t",
-        "size_t",
+        # "size_t",
     ],
 }

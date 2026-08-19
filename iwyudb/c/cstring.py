@@ -12,7 +12,7 @@ HEADER_2_SYMBOLS = {
         # https://en.cppreference.com/w/c/header/string.html
         "NULL",
         #
-        "size_t",
+        # "size_t",
         #
         "memcpy",
         "memccpy",
@@ -62,7 +62,7 @@ HEADER_2_SYMBOLS = {
     ],
     "cstring": [
         # https://en.cppreference.com/w/cpp/header/cstring.html
-        "std::size_t",
+        # "std::size_t",
         #
         "std::memcpy",
         "std::memmove",

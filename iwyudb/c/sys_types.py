@@ -35,7 +35,7 @@ HEADER_2_SYMBOLS = {
         "pthread_rwlock_t",
         "pthread_rwlockattr_t",
         "pthread_t",
-        "size_t",
+        # "size_t",
         "ssize_t",
         "suseconds_t",
         "time_t",

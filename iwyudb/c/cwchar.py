@@ -11,7 +11,7 @@ HEADER_2_SYMBOLS = {
     "wchar.h": [
         # https://en.cppreference.com/w/c/header/wchar.html
         # "wchar_t",  # `wchar_t` is a fundamental type in C++, so remove it.
-        "size_t",
+        # "size_t",
         "mbstate_t",
         "wint_t",
         #
@@ -125,7 +125,7 @@ HEADER_2_SYMBOLS = {
     ],
     "cwchar": [
         # https://en.cppreference.com/w/cpp/header/cwchar.html
-        "std::size_t",
+        # "std::size_t",
         "std::mbstate_t",
         "std::wint_t",
         #

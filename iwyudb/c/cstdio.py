@@ -11,7 +11,7 @@ HEADER_2_SYMBOLS = {
     "stdio.h": [
         # https://en.cppreference.com/w/c/header/stdio.html
         "FILE",
-        "size_t",
+        # "size_t",
         "fpos_t",
         #
         "NULL",
@@ -137,7 +137,7 @@ HEADER_2_SYMBOLS = {
     ],
     "cstdio": [
         # https://en.cppreference.com/w/cpp/header/cstdio.html
-        "std::size_t",
+        # "std::size_t",
         "std::FILE",
         "std::fpos_t",
         #

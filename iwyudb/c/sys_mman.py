@@ -32,7 +32,7 @@ HEADER_2_SYMBOLS = {
         "POSIX_TYPED_MEM_MAP_ALLOCATABLE",
         "mode_t",
         "off_t",
-        "size_t",
+        # "size_t",
         "posix_typed_mem_info",
         "mlock",
         "mlockall",
