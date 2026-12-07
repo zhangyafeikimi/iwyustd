@@ -85,6 +85,7 @@ class Grammar(object):
     _tokens: List[Token]
     _symbols: List[str]
     _token_stack: List[Token]
+    _skip: Set[int]  # token indices inside attributes
     _offset: int  # current offset
     _token: Token  # current token
 
@@ -101,6 +102,7 @@ class Grammar(object):
         self._tokens = tokens
         self._symbols = []
         self._token_stack = []
+        self._skip = set()
         self._offset = 0
         self._token = None
 
@@ -114,17 +116,59 @@ class Grammar(object):
         self._token = self._tokens[self._offset]
 
     ###################################################################
+    def _compute_skip(self) -> None:
+        """Mark tokens inside attributes, e.g. the `printf` of `__attribute__((format(printf, 1, 2)))`."""
+        self._skip.clear()
+        tokens = self._tokens
+        i = 0
+        while i < len(tokens):
+            start, end = -1, -1
+            token = tokens[i]
+            if token.type == TokenType.IDENTIFIER and token.content in [b"__attribute__", b"__declspec"]:
+                if i + 1 < len(tokens) and tokens[i + 1].type == TokenType.LEFT_PAREN:
+                    start, end = i, self._match(tokens, i + 1, TokenType.LEFT_PAREN, TokenType.RIGHT_PAREN)
+            elif (
+                token.type == TokenType.LEFT_BRACKET
+                and i + 1 < len(tokens)
+                and tokens[i + 1].type == TokenType.LEFT_BRACKET
+            ):
+                start, end = i, self._match(tokens, i, TokenType.LEFT_BRACKET, TokenType.RIGHT_BRACKET)
+            if start >= 0:
+                self._skip.update(range(start, end + 1))
+                i = end + 1
+            else:
+                i += 1
+
+    @staticmethod
+    def _match(tokens: List[Token], begin: int, left: TokenType, right: TokenType) -> int:
+        depth = 0
+        for i in range(begin, len(tokens)):
+            if tokens[i].type == left:
+                depth += 1
+            elif tokens[i].type == right:
+                depth -= 1
+                if depth == 0:
+                    return i
+        return len(tokens) - 1
+
+    ###################################################################
     def parse(self) -> None:
         self._symbols.clear()
         self._token_stack.clear()
         self._offset = 0
         self._token = None
+        self._compute_skip()
         while self._offset < len(self._tokens):
             self._on_token()
 
     ###################################################################
     def _on_token(self) -> None:
         self._get_token()
+        if self._offset - 1 in self._skip:
+            if len(self._token_stack) > 0:
+                self._on_symbol()
+                self._token_stack.clear()
+            return
         if len(self._token_stack) == 0:
             if self._token.type == TokenType.IDENTIFIER:
                 self._token_stack.append(self._token)
